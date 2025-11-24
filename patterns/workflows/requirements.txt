@@ -1,0 +1,6 @@
+requests
+ipykernel
+python-dotenv
+pydantic
+azureopenai
+openai
