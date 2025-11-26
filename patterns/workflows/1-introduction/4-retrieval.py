@@ -1,21 +1,15 @@
 # %%
 import json
 import os
+import sys
 
 from openai import AzureOpenAI
 from pydantic import BaseModel, Field
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+from helpers.azure_client import AzureClientHelper
 
-AZURE_OPENAI_ENDPOINT = os.getenv("AZURE_OPENAI_ENDPOINT") # Your Azure endpoint (e.g., "https://your-resource-name.openai.azure.com/")
-AZURE_OPENAI_KEY = os.getenv("AZURE_OPENAI_KEY")           # Your Azure API key
-AZURE_OPENAI_DEPLOYMENT = os.getenv("AZURE_OPENAI_DEPLOYMENT") # Your *deployment name* in Azure
-API_VERSION = "2025-01-01-preview" # Or any version your deployment supports
-
-
-client = AzureOpenAI(
-    azure_endpoint=AZURE_OPENAI_ENDPOINT,
-    api_key=AZURE_OPENAI_KEY,
-    api_version=API_VERSION,
-)
+client_helper = AzureClientHelper()
+client = client_helper.client
 
 """
 docs: https://platform.openai.com/docs/guides/function-calling
