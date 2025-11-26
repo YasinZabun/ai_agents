@@ -1,6 +1,7 @@
+# %%
 from typing import List, Dict
 from pydantic import BaseModel, Field
-from openai import OpenAI
+from openai import AzureOpenAI
 import os
 import logging
 
@@ -13,7 +14,17 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+AZURE_OPENAI_ENDPOINT = os.getenv("AZURE_OPENAI_ENDPOINT") # Your Azure endpoint (e.g., "https://your-resource-name.openai.azure.com/")
+AZURE_OPENAI_KEY = os.getenv("AZURE_OPENAI_KEY")           # Your Azure API key
+AZURE_OPENAI_DEPLOYMENT = os.getenv("AZURE_OPENAI_DEPLOYMENT") # Your *deployment name* in Azure
+API_VERSION = "2025-01-01-preview" # Or any version your deployment supports
+
+
+client = AzureOpenAI(
+    azure_endpoint=AZURE_OPENAI_ENDPOINT,
+    api_key=AZURE_OPENAI_KEY,
+    api_version=API_VERSION,
+)
 model = "gpt-4o-mini"
 
 # --------------------------------------------------------------
